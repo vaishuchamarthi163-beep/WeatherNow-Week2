@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherNow - Week 2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+
+        <header>
+            <h1>WeatherNow</h1>
+            <p>Your City Weather Dashboard</p>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <form class="search-form">
+                <input
+                    type="text"
+                    id="city"
+                    placeholder="Enter city name"
+                >
+                <button type="submit">Search</button>
+            </form>
+
+            <p id="search-message"></p>
+        </section>
+
+        <!-- Unit Toggle -->
+        <button id="unit-toggle" class="unit-toggle">
+            Switch to °F
+        </button>
+
+        <!-- Current Weather -->
+        <section class="weather-card">
+            <h2 id="city-name">Loading...</h2>
+
+            <div class="weather-info">
+                <span id="weather-icon">☀️</span>
+                <h2 id="temperature">--°C</h2>
+            </div>
+
+            <p id="condition">Sunny</p>
+
+            <div class="details">
+                <p>Wind: <span id="wind-speed">--</span></p>
+                <p>Humidity: <span id="humidity">--</span></p>
+            </div>
+        </section>
+
+        <!-- Forecast Section -->
+        <section class="forecast-section">
+            <h2>7-Day Weather Forecast</h2>
+
+            <div id="forecast-container" 
+            class="forecast-container">
+                <!-- JavaScript will create forecast cards here -->
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
