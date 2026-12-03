@@ -27,3 +27,25 @@ WeatherNow is a responsive weather dashboard built using HTML, CSS, and JavaScri
 - Event listeners
 - Dynamic HTML elements
 - Temperature conversion
+# WeatherNow – Live Weather Dashboard
+
+## Week 3 – Open-Meteo API Integration
+
+### Features
+- Search weather by city name.
+- Fetch live weather using Open-Meteo API.
+- Display current temperature, weather condition, wind speed and humidity.
+- Display a 7-day weather forecast.
+- Convert Celsius to Fahrenheit.
+- Loading messages and error handling.
+- Responsive dashboard design.
+
+### Technologies Used
+- HTML
+- CSS
+- JavaScript
+- Open-Meteo Geocoding API
+- Open-Meteo Forecast API
+
+### API
+https://open-meteo.com/
