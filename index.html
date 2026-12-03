@@ -36,21 +36,38 @@
         </button>
 
         <!-- Current Weather -->
-        <section class="weather-card">
-            <h2 id="city-name">Loading...</h2>
+<section class="weather-card">
 
-            <div class="weather-info">
-                <span id="weather-icon">☀️</span>
-                <h2 id="temperature">--°C</h2>
-            </div>
+    <div class="city-heading">
+        <h2 id="city-name">Loading...</h2>
 
-            <p id="condition">Sunny</p>
+        <button id="save-city-button" type="button">
+            ☆ Save City
+        </button>
+    </div>
+    
+     <div class="weather-info">
+        <span id="weather-icon">☀️</span>
+        <h2 id="temperature">--°C</h2>
+    </div>
 
-            <div class="details">
-                <p>Wind: <span id="wind-speed">--</span></p>
-                <p>Humidity: <span id="humidity">--</span></p>
-            </div>
-        </section>
+    <p id="condition">Sunny</p>
+
+    <div class="details">
+        <p>Wind: <span id="wind-speed">--</span></p>
+        <p>Humidity: <span id="humidity">--</span></p>
+    </div>
+
+</section>
+
+<!-- Favourite Cities -->
+<section class="favorites-section">
+    <h3>⭐ Favourite Cities</h3>
+
+    <div id="favorites-container">
+        <!-- Saved cities will appear here -->
+    </div>
+</section>
 
         <!-- Forecast Section -->
         <section class="forecast-section">

@@ -1,3 +1,4 @@
+
 const sampleWeather = {
     current: {
         city: "Nellore, India",
@@ -19,7 +20,9 @@ const sampleWeather = {
 };
 
 
-// 2. HTML Elements
+// ==========================================
+// 2. HTML ELEMENTS
+// ==========================================
 
 const cityInput = document.getElementById("city");
 const searchForm = document.querySelector(".search-form");
@@ -37,15 +40,32 @@ const forecastContainer =
 
 const unitToggle = document.getElementById("unit-toggle");
 
+const saveCityButton =
+    document.getElementById("save-city-button");
 
-// 3. Global Variables
+const favoritesContainer =
+    document.getElementById("favorites-container");
 
-let currentUnit = "C";
+
+// ==========================================
+// 3. GLOBAL VARIABLES AND LOCAL STORAGE
+// ==========================================
+
+let currentUnit =
+    localStorage.getItem("weatherUnit") || "C";
+
+let favoriteCities =
+    JSON.parse(localStorage.getItem("favoriteCities")) || [];
 
 let displayedWeather = sampleWeather;
 
+unitToggle.textContent =
+    currentUnit === "C" ? "Switch to °F" : "Switch to °C";
 
-// 4. Get City Coordinates
+
+// ==========================================
+// 4. GET CITY COORDINATES
+// ==========================================
 
 async function getCoordinates(city) {
 
@@ -68,7 +88,9 @@ async function getCoordinates(city) {
 }
 
 
-// 5. Get Live Weather
+// ==========================================
+// 5. GET LIVE WEATHER
+// ==========================================
 
 async function getWeather(lat, lon) {
 
@@ -81,13 +103,13 @@ async function getWeather(lat, lon) {
         throw new Error("Unable to fetch weather data.");
     }
 
-    const data = await response.json();
-
-    return data;
+    return await response.json();
 }
 
 
-// 6. Format API Data
+// ==========================================
+// 6. FORMAT WEATHER DATA
+// ==========================================
 
 function formatWeatherData(cityData, weatherData) {
 
@@ -116,7 +138,9 @@ function formatWeatherData(cityData, weatherData) {
 }
 
 
-// 7. Weather Icons
+// ==========================================
+// 7. WEATHER EMOJI
+// ==========================================
 
 function getWeatherEmoji(code) {
 
@@ -126,24 +150,20 @@ function getWeatherEmoji(code) {
     if (code === 3) return "☁️";
 
     if ([45, 48].includes(code)) return "🌫️";
-
     if ([51, 53, 55, 56, 57].includes(code)) return "🌦️";
-
     if ([61, 63, 65, 66, 67].includes(code)) return "🌧️";
-
     if ([71, 73, 75, 77].includes(code)) return "❄️";
-
     if ([80, 81, 82].includes(code)) return "🌧️";
-
     if ([85, 86].includes(code)) return "🌨️";
-
     if ([95, 96, 99].includes(code)) return "⛈️";
 
     return "🌤️";
 }
 
 
-// 8. Weather Descriptions
+// ==========================================
+// 8. WEATHER DESCRIPTION
+// ==========================================
 
 function getWeatherDescription(code) {
 
@@ -175,7 +195,9 @@ function getWeatherDescription(code) {
 }
 
 
-// 9. Temperature Conversion
+// ==========================================
+// 9. TEMPERATURE CONVERSION
+// ==========================================
 
 function convertTemperature(celsius) {
 
@@ -193,7 +215,9 @@ function formatTemperature(celsius) {
 }
 
 
-// 10. Display Current Weather
+// ==========================================
+// 10. DISPLAY CURRENT WEATHER
+// ==========================================
 
 function displayWeather() {
 
@@ -218,7 +242,9 @@ function displayWeather() {
 }
 
 
-// 11. Display 7-Day Forecast
+// ==========================================
+// 11. DISPLAY 7-DAY FORECAST
+// ==========================================
 
 function displayForecast() {
 
@@ -258,23 +284,13 @@ function displayForecast() {
 }
 
 
-// 12. Search Live Weather
+// ==========================================
+// 12. SEARCH LIVE WEATHER
+// ==========================================
 
-searchForm.addEventListener("submit", async function(event) {
-
-    event.preventDefault();
-
-    const city = cityInput.value.trim();
-
-    if (!city) {
-        searchMessage.textContent = "Please enter a city name.";
-        return;
-    }
+async function searchCity(city) {
 
     searchMessage.textContent = "Loading weather data...";
-
-    const button = searchForm.querySelector("button");
-    button.disabled = true;
 
     try {
 
@@ -288,10 +304,17 @@ searchForm.addEventListener("submit", async function(event) {
         displayedWeather =
             formatWeatherData(cityData, weatherData);
 
+        // Save last searched city
+        localStorage.setItem("lastCity", cityData.name);
+
         displayWeather();
         displayForecast();
 
         searchMessage.textContent = "";
+
+        renderFavoriteCities();
+
+        return true;
 
     } catch (error) {
 
@@ -309,20 +332,127 @@ searchForm.addEventListener("submit", async function(event) {
 
         console.error(error);
 
-    } finally {
-
-        button.disabled = false;
-
+        return false;
     }
+}
+
+
+// Search form event
+
+searchForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const city = cityInput.value.trim();
+
+    if (!city) {
+        searchMessage.textContent = "Please enter a city name.";
+        return;
+    }
+
+    const button = searchForm.querySelector("button");
+
+    button.disabled = true;
+
+    await searchCity(city);
+
+    button.disabled = false;
 
 });
 
 
-// 13. Celsius / Fahrenheit Toggle
+// ==========================================
+// 13. SAVE FAVOURITES TO LOCAL STORAGE
+// ==========================================
+
+function saveFavoritesToStorage() {
+
+    localStorage.setItem(
+        "favoriteCities",
+        JSON.stringify(favoriteCities)
+    );
+
+}
+
+
+// ==========================================
+// 14. DISPLAY FAVOURITE CITIES
+// ==========================================
+
+function renderFavoriteCities() {
+
+    favoritesContainer.innerHTML = "";
+
+    favoriteCities.forEach(function(city) {
+
+        const cityButton = document.createElement("button");
+
+        cityButton.textContent = "⭐ " + city;
+
+        cityButton.className = "favorite-city-button";
+
+        cityButton.addEventListener("click", async function() {
+
+            cityInput.value = city;
+
+            const button = searchForm.querySelector("button");
+
+            button.disabled = true;
+
+            await searchCity(city);
+
+            button.disabled = false;
+
+        });
+
+        favoritesContainer.appendChild(cityButton);
+
+    });
+
+}
+
+
+// ==========================================
+// 15. SAVE CURRENT CITY
+// ==========================================
+
+saveCityButton.addEventListener("click", function() {
+
+    const currentCity = displayedWeather.current.city;
+
+    if (!currentCity) {
+        return;
+    }
+
+    if (favoriteCities.includes(currentCity)) {
+
+        searchMessage.textContent =
+            "This city is already in your favourites.";
+
+        return;
+    }
+
+    favoriteCities.push(currentCity);
+
+    saveFavoritesToStorage();
+
+    renderFavoriteCities();
+
+    searchMessage.textContent =
+        currentCity + " added to favourites!";
+
+});
+
+
+// ==========================================
+// 16. CELSIUS / FAHRENHEIT TOGGLE
+// ==========================================
 
 unitToggle.addEventListener("click", function() {
 
     currentUnit = currentUnit === "C" ? "F" : "C";
+
+    localStorage.setItem("weatherUnit", currentUnit);
 
     unitToggle.textContent =
         currentUnit === "C" ? "Switch to °F" : "Switch to °C";
@@ -333,7 +463,22 @@ unitToggle.addEventListener("click", function() {
 });
 
 
-// 14. Initial Dashboard Display
+// ==========================================
+// 17. INITIAL DASHBOARD DISPLAY
+// ==========================================
 
 displayWeather();
 displayForecast();
+renderFavoriteCities();
+
+// Restore last searched city after refresh
+
+const lastCity = localStorage.getItem("lastCity");
+
+if (lastCity) {
+
+    cityInput.value = lastCity;
+
+    searchCity(lastCity);
+
+}
