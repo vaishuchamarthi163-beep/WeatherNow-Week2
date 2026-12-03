@@ -49,3 +49,34 @@ WeatherNow is a responsive weather dashboard built using HTML, CSS, and JavaScri
 
 ### API
 https://open-meteo.com/
+
+# Week 4 – Advanced Features and LocalStorage
+
+## Features
+- Save favourite cities.
+- Display saved cities dynamically.
+- Store favourite cities using LocalStorage.
+- Remember the last searched city.
+- Remember Celsius/Fahrenheit preferences.
+- Responsive mobile-friendly design.
+- Improved keyboard accessibility.
+
+## Technologies Used
+- HTML5
+- CSS3
+- JavaScript
+- LocalStorage
+- Open-Meteo API
+
+## Live Demo
+https://vaishuchamarthi163-beep.github.io/WeatherNow-Week2/
+
+## GitHub Repository
+https://github.com/vaishuchamarthi163-beep/WeatherNow-Week2
+
+## Week 4 Learning Outcomes
+- Browser LocalStorage.
+- Saving and retrieving user preferences.
+- Responsive CSS media queries.
+- Building interactive web features.
+- Deploying projects using GitHub Pages.
